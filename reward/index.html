@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>エクステ報酬｜sohaku</title>
+<style>body{margin:0;background:#f3f4f2;color:#8a8178;font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}p{text-align:center;padding:64px 16px;font-size:15px}</style>
+</head>
+<body>
+<p id="m">読み込み中…</p>
+<script>
+(function(){
+// 画面の中身は Google 側に置いてあり、ここはそれを読み込んで表示するだけの入口です。
+  var API='https://script.google.com/macros/s/AKfycbzAImMmPiaJnYhqVF9aBwALTVAoPzVhF6R1TDdKgQWhu53zjjoES-W4xqdFERVlrm7Ezw/exec';
+  var q=location.search.replace(/^\?/,'');
+  fetch(API+'?view=html'+(q?'&'+q:''))
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})
+    .then(function(h){if(h.indexOf('id="boot"')<0&&h.indexOf('id="app"')<0)throw new Error('unexpected');document.open();document.write(h);document.close()})
+    .catch(function(){document.getElementById('m').innerHTML='読み込めませんでした。<br>ページを開き直してください。'});
+})();
+</script>
+</body>
+</html>
